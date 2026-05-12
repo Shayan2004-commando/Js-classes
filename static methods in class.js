@@ -1,0 +1,22 @@
+    class Student {
+    constructor(name) {
+    this.studentName = name;
+    }
+    static hello() { // static method
+    return "Hello!!";
+    }
+    static welcome(x) {
+    return "Welcome " + x.studentName;
+    }
+    hi() {
+    return "Hi " + this.studentName;
+    }
+    }
+
+    myname = new Student("Carol");
+    //Call 'hello()' on the class Student and NOT on the 'myname' object because 'hello()' is a static method it cannot access object
+    document.getElementById("hello").innerHTML = Student.hello();
+    // Call 'hi()' on the 'myname' object:
+    document.getElementById("hi").innerHTML = myname.hi();
+    // Call 'welcome()' can access the object since parameter is passed
+    document.getElementById("welcome").innerHTML = Student.welcome(myname);
